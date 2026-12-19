@@ -15,15 +15,16 @@ export const tombola = {
     nom: "Un tour d’avion pour une personne",
     detail: "Au départ de Cuers, dans le Var — valeur : environ 200 €",
   },
+  /** Les 4 premiers lots apparaissent dans le schéma de l'accueil, les suivants dans la liste. */
   lots: [
-    "2 places pour le concert de L2B à l’Accor Arena Montpellier",
-    "Un maillot du Montpellier Hérault Sport Club",
-    "2 places pour un match du MHR (rugby) à domicile",
-    "Une pose de manucure au choix",
-    "Une place de cinéma au Pathé Gaumont Odysseum",
-    "Planet Ocean Montpellier : 1 place achetée = 1 place offerte",
-    "Un lot de cookies Cookiz",
-  ],
+    { id: "l2b", nom: "Concert de L2B", detail: "2 places à l’Accor Arena Montpellier", valeur: "140 €" },
+    { id: "mhsc", nom: "Maillot du MHSC", detail: "Maillot du Montpellier Hérault Sport Club", valeur: "90 €" },
+    { id: "mhr", nom: "Match du MHR", detail: "2 places pour un match de rugby du MHR à domicile" },
+    { id: "cinema", nom: "Place de cinéma", detail: "Pathé Gaumont Odysseum", valeur: "36 €" },
+    { id: "manucure", nom: "Pose de manucure", detail: "Une pose de manucure au choix", valeur: "45 à 70 €" },
+    { id: "planet-ocean", nom: "Planet Ocean", detail: "Planet Ocean Montpellier : 1 place achetée = 1 place offerte" },
+    { id: "cookiz", nom: "Cookies Cookiz", detail: "Un lot de cookies Cookiz" },
+  ] as { id: string; nom: string; detail: string; valeur?: string }[],
   affiches: [
     {
       src: "/images/tombola/tombola-infos.jpg",

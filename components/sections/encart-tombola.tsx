@@ -1,111 +1,214 @@
-import { CalendarDays, ExternalLink, Gift, MapPin, Plane, Ticket } from "lucide-react"
+"use client"
+
+import {
+  CalendarDays,
+  Clapperboard,
+  Cookie,
+  ExternalLink,
+  Fish,
+  Gift,
+  MapPin,
+  Music,
+  Plane,
+  Shirt,
+  Sparkles,
+  Ticket,
+  Trophy,
+} from "lucide-react"
 import { tombola } from "@/content/tombola"
 import { ImageZoom } from "@/components/site/lightbox"
-import { Reveal } from "@/components/site/motion-provider"
+import { RetainerSolutionShowcase, type ShowcaseCard } from "@/components/ui/retainer-solution-showcase"
+import { cn } from "@/lib/utils"
 
-const inclinaisons = ["rotate-[-3deg]", "rotate-[2deg]", "rotate-[-1deg]"]
+const icones: Record<string, React.ElementType> = {
+  l2b: Music,
+  mhsc: Shirt,
+  mhr: Trophy,
+  cinema: Clapperboard,
+  manucure: Sparkles,
+  "planet-ocean": Fish,
+  cookiz: Cookie,
+}
+
+const fondsNoeuds = ["bg-pole-rose", "bg-pole-violet", "bg-pole-orange", "bg-pole-jaune"]
+
+function Affiche({ index, className }: { index: number; className?: string }) {
+  const a = tombola.affiches[index]
+  if (!a) return null
+  return (
+    <ImageZoom
+      src={a.src}
+      alt={a.alt}
+      legende={a.legende}
+      width={1052}
+      height={1318}
+      sizes="120px"
+      className={cn("w-24 shrink-0 rounded-lg border-[1.5px] border-ink bg-[#fffdf7] shadow-[2px_2px_0_0_var(--ink)]", className)}
+      imageClassName="h-auto w-full"
+      label="Voir"
+    />
+  )
+}
+
+function BoutonParticiper({ className }: { className?: string }) {
+  return (
+    <a
+      href={tombola.lienParticipation}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn("bouton bouton-noir", className)}
+    >
+      Je participe à la tombola <ExternalLink aria-hidden className="size-4" />
+      <span className="sr-only">(formulaire, nouvel onglet)</span>
+    </a>
+  )
+}
 
 /** Nouveauté des fêtes : la tombola Biotrace, juste sous l'ouverture de la page d'accueil. */
 export function EncartTombola() {
   if (!tombola.afficher) return null
+
+  const enVedette = tombola.lots.slice(0, 4)
+
+  const cartes = (actif: string | null): ShowcaseCard[] => {
+    const lot = tombola.lots.find((l) => l.id === actif) ?? tombola.lots[0]
+    const IconeLot = icones[lot.id] ?? Gift
+    return [
+      {
+        id: "gros-lot",
+        title: "Le gros lot",
+        description: "Le premier prix qui donne des ailes.",
+        icon: <Plane aria-hidden className="size-5 text-lab-blue" />,
+        className: "bg-lab-lime/60",
+        children: (
+          <div className="flex items-end gap-3 rounded-xl border-[1.5px] border-ink bg-[#fffdf7] p-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-lg leading-tight font-bold">{tombola.grosLot.nom}</p>
+              <p className="mt-1 text-sm text-ink-soft">{tombola.grosLot.detail}</p>
+            </div>
+            <Affiche index={2} className="rotate-[2deg]" />
+          </div>
+        ),
+      },
+      {
+        id: "lots",
+        title: "De nombreux lots",
+        description: "Choisissez un lot dans le schéma pour le découvrir.",
+        icon: <Gift aria-hidden className="size-5 text-lab-blue" />,
+        children: (
+          <div className="space-y-3">
+            <div aria-live="polite" className="flex items-end gap-3 rounded-xl border-[1.5px] border-ink bg-[#fffdf7] p-3">
+              <div className="min-w-0 flex-1">
+                <p className="flex items-center gap-2 font-bold">
+                  <IconeLot aria-hidden className="size-4 shrink-0" /> {lot.nom}
+                </p>
+                <p className="mt-1 text-sm text-ink-soft">{lot.detail}</p>
+                {lot.valeur && <p className="etiquette mt-1.5 text-[0.65rem]">Valeur : {lot.valeur}</p>}
+              </div>
+              <Affiche index={1} className="rotate-[-2deg]" />
+            </div>
+            <ul className="flex flex-wrap gap-1.5 text-xs font-semibold">
+              {tombola.lots.map((l) => (
+                <li
+                  key={l.id}
+                  className={cn(
+                    "rounded-full border-[1.5px] border-ink px-2 py-0.5",
+                    l.id === lot.id ? "bg-ink text-[#f7f2e6]" : "bg-[#fffdf7]",
+                  )}
+                >
+                  {l.nom}
+                </li>
+              ))}
+              <li className="rounded-full border-[1.5px] border-dashed border-ink px-2 py-0.5">+ surprises</li>
+            </ul>
+          </div>
+        ),
+      },
+      {
+        id: "participer",
+        title: "Comment participer",
+        description: "Remplissez le formulaire en ligne ou scannez le QR code de l’affiche.",
+        icon: <Ticket aria-hidden className="size-5 text-lab-blue" />,
+        className: "bg-pole-violet",
+        children: (
+          <div className="rounded-xl border-[1.5px] border-ink bg-[#fffdf7] p-3">
+            <div className="flex items-start gap-3">
+              <ul className="min-w-0 flex-1 space-y-2 text-sm">
+                <li className="flex items-start gap-2 font-bold">
+                  <Ticket aria-hidden className="mt-0.5 size-4 shrink-0 text-lab-blue" /> {tombola.prixTicket}
+                </li>
+                <li className="flex items-start gap-2">
+                  <CalendarDays aria-hidden className="mt-0.5 size-4 shrink-0 text-lab-blue" />
+                  <span>
+                    Jusqu’au <strong>{tombola.finParticipation}</strong>, tirage le {tombola.tirage}
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-lab-blue" /> {tombola.lieu}
+                </li>
+              </ul>
+              <Affiche index={0} className="rotate-[2deg]" />
+            </div>
+            <BoutonParticiper className="mt-3 w-full justify-center !min-h-10 !py-2 text-sm" />
+          </div>
+        ),
+      },
+    ]
+  }
+
   return (
-    <section
+    <div
       id="tombola"
-      aria-labelledby="titre-tombola"
-      className="relative overflow-hidden border-y-[1.5px] border-ink bg-[#fffdf7] py-16 sm:py-20"
+      className="relative scroll-mt-20 overflow-hidden border-y-[1.5px] border-ink bg-[#fffdf7] py-16 sm:py-20"
     >
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(rgb(37_99_235/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(37_99_235/0.08)_1px,transparent_1px)] [background-size:22px_22px]"
       />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr]">
-        <Reveal>
-          <p className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border-[1.5px] border-ink bg-lab-lime px-3 py-1 text-sm font-bold tracking-wide uppercase">
-              Nouveau
-            </span>
-            <span className="etiquette text-lab-blue">Spécial fêtes de fin d’année</span>
-          </p>
-          <h2 id="titre-tombola" className="titre-affiche mt-4 text-5xl sm:text-6xl">
-            La <span className="surligne">{tombola.titre}</span> est ouverte !
-          </h2>
-          <p className="mt-4 max-w-xl text-lg text-ink-soft">
-            Pour les fêtes, tentez votre chance et aidez-nous à{" "}
-            <strong className="text-ink">{tombola.objectif.charAt(0).toLowerCase() + tombola.objectif.slice(1)}</strong>. De nombreux lots à gagner, dont
-            un gros lot qui donne des ailes.
-          </p>
-
-          <div className="mt-6 flex items-start gap-4 rounded-2xl border-[1.5px] border-ink bg-lab-lime/70 p-4 shadow-[4px_4px_0_0_var(--ink)]">
-            <Plane aria-hidden className="mt-1 size-7 shrink-0 text-lab-blue" />
-            <p>
-              <span className="etiquette block">Le gros lot</span>
-              <span className="text-xl font-bold">{tombola.grosLot.nom}</span>
-              <span className="block text-sm text-ink-soft">{tombola.grosLot.detail}</span>
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+        <RetainerSolutionShowcase
+          headingId="titre-tombola"
+          eyebrow={
+            <p className="flex flex-wrap items-center justify-center gap-2">
+              <span className="rounded-full border-[1.5px] border-ink bg-lab-lime px-3 py-1 text-sm font-bold tracking-wide uppercase">
+                Nouveau
+              </span>
+              <span className="etiquette text-lab-blue">Spécial fêtes de fin d’année</span>
             </p>
-          </div>
-
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            <li className="flex items-start gap-3 rounded-2xl border-[1.5px] border-ink bg-[#fffdf7] p-4">
-              <Ticket aria-hidden className="mt-0.5 size-5 shrink-0 text-lab-blue" />
-              <span className="font-semibold">{tombola.prixTicket}</span>
-            </li>
-            <li className="flex items-start gap-3 rounded-2xl border-[1.5px] border-ink bg-[#fffdf7] p-4">
-              <CalendarDays aria-hidden className="mt-0.5 size-5 shrink-0 text-lab-blue" />
-              <span className="font-semibold">
-                Jusqu’au {tombola.finParticipation}
-                <span className="block text-sm font-normal text-ink-soft">Tirage au sort le {tombola.tirage}</span>
-              </span>
-            </li>
-            <li className="flex items-start gap-3 rounded-2xl border-[1.5px] border-ink bg-[#fffdf7] p-4 sm:col-span-2">
-              <MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-lab-blue" />
-              <span className="font-semibold">{tombola.lieu}</span>
-            </li>
-          </ul>
-
-          <details className="group mt-6 rounded-2xl border-[1.5px] border-ink bg-[#fffdf7] p-4">
-            <summary className="flex cursor-pointer list-none items-center gap-3 font-semibold">
-              <Gift aria-hidden className="size-5 shrink-0 text-lab-blue" />
-              Voir les autres lots
-              <span aria-hidden className="ml-auto transition-transform group-open:rotate-45">
-                +
-              </span>
-            </summary>
-            <ul className="mt-3 list-disc space-y-1 pl-9 text-ink-soft">
-              {tombola.lots.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-              <li>… et d’autres surprises à venir !</li>
-            </ul>
-          </details>
-
-          <a
-            href={tombola.lienParticipation}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bouton bouton-noir mt-8 text-lg"
-          >
-            Je participe à la tombola <ExternalLink aria-hidden className="size-4" />
-            <span className="sr-only">(formulaire, nouvel onglet)</span>
-          </a>
-        </Reveal>
-
-        <Reveal className="grid grid-cols-3 gap-3 sm:gap-5 lg:grid-cols-2">
-          {tombola.affiches.map((a, i) => (
-            <ImageZoom
-              key={a.src}
-              src={a.src}
-              alt={a.alt}
-              legende={a.legende}
-              width={1052}
-              height={1318}
-              sizes="(min-width: 1024px) 260px, 31vw"
-              className={`rounded-xl border-[1.5px] border-ink bg-[#fffdf7] shadow-[4px_4px_0_0_var(--ink)] ${inclinaisons[i % 3]} ${i === 0 ? "lg:col-span-2 lg:mx-auto lg:w-2/3" : ""}`}
-              imageClassName="h-auto w-full"
-              label="Agrandir"
-            />
-          ))}
-        </Reveal>
+          }
+          heading={
+            <>
+              La <span className="surligne">{tombola.titre}</span> est ouverte !
+            </>
+          }
+          subtitle={
+            <>
+              <p>
+                Pour les fêtes, tentez votre chance et aidez-nous à{" "}
+                <strong className="text-ink">
+                  {tombola.objectif.charAt(0).toLowerCase() + tombola.objectif.slice(1)}
+                </strong>
+                . {tombola.prixTicket}, jusqu’au {tombola.finParticipation}.
+              </p>
+              <BoutonParticiper className="mt-6 text-lg" />
+            </>
+          }
+          hubLabel="Tombola"
+          hubSublabel={`Tirage le ${tombola.tirage}`}
+          hubIcon={<Ticket aria-hidden className="size-6 shrink-0 text-lab-lime" />}
+          nodes={enVedette.map((l, i) => {
+            const Icone = icones[l.id] ?? Gift
+            return {
+              id: l.id,
+              label: l.nom,
+              sublabel: l.valeur ? `Valeur : ${l.valeur}` : "À gagner",
+              icon: <Icone aria-hidden className="size-5" />,
+              className: fondsNoeuds[i],
+            }
+          })}
+          cards={cartes}
+        />
       </div>
-    </section>
+    </div>
   )
 }
