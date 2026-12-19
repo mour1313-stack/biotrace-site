@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, CalendarDays, Cookie, ExternalLink, MapPin, Ticket } from "lucide-react";
+import { ArrowDown, CalendarDays, ExternalLink, MapPin, Ticket } from "lucide-react";
 import { tombola } from "@/content/tombola";
 import { ImageZoom } from "@/components/site/lightbox";
 import { ShuffleHero, type ShuffleTile } from "@/components/ui/shuffle-grid";
@@ -30,28 +30,7 @@ const CASES: ShuffleTile[] = [
   ...tombola.lots
     .filter((l) => l.photo)
     .map((l) => ({ id: l.id, label: l.nom, src: l.photo, contain: l.logo })),
-  {
-    id: "cookiz",
-    label: "Cookies Cookiz",
-    className: "bg-pole-jaune",
-    content: (
-      <div className="flex h-full flex-col items-center justify-center gap-1 p-2 text-center">
-        <Cookie aria-hidden className="size-8 sm:size-10" />
-        <span className="text-xs font-bold sm:text-sm">Cookies Cookiz</span>
-      </div>
-    ),
-  },
-  {
-    id: "ticket",
-    label: tombola.prixTicket,
-    className: "bg-lab-lime",
-    content: (
-      <div className="flex h-full flex-col items-center justify-center gap-1 p-2 text-center">
-        <Ticket aria-hidden className="size-8 text-lab-blue sm:size-10" />
-        <span className="text-xs font-bold text-lab-blue sm:text-sm">{tombola.prixTicket}</span>
-      </div>
-    ),
-  },
+  { id: "surprise", label: tombola.surprise.nom, src: tombola.surprise.photo },
 ];
 
 /** Talon du ticket : le QR code du formulaire et le prix. */

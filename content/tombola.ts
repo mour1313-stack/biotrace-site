@@ -16,6 +16,8 @@ export const tombola = {
     detail: "Au départ de Cuers, dans le Var — valeur : environ 200 €",
     photo: "/images/tombola/lots/avion.jpg",
   },
+  /** Lot surprise (« d'autres surprises à venir ») : photo seule dans la grille de l'accueil. */
+  surprise: { nom: "Lot surprise", photo: "/images/tombola/lots/grotte.jpg" },
   /** `photo` : image affichée dans la grille de l'accueil (`logo` : à afficher en entier, sur fond blanc). */
   lots: [
     { id: "l2b", nom: "Concert de L2B", detail: "2 places à l’Accor Arena Montpellier", valeur: "140 €", photo: "/images/tombola/lots/l2b.jpg" },
@@ -24,7 +26,7 @@ export const tombola = {
     { id: "cinema", nom: "Place de cinéma", detail: "Pathé Gaumont Odysseum", valeur: "36 €", photo: "/images/tombola/lots/cinema.jpg" },
     { id: "manucure", nom: "Pose de manucure", detail: "Une pose de manucure au choix", valeur: "45 à 70 €", photo: "/images/tombola/lots/manucure.jpg" },
     { id: "planet-ocean", nom: "Planet Ocean", detail: "Planet Ocean Montpellier : 1 place achetée = 1 place offerte", photo: "/images/tombola/lots/planet-ocean.jpg" },
-    { id: "cookiz", nom: "Cookies Cookiz", detail: "Un lot de cookies Cookiz" },
+    { id: "cookiz", nom: "Cookies Cookiz", detail: "Un lot de cookies Cookiz", photo: "/images/tombola/lots/cookiz.jpg" },
   ] as { id: string; nom: string; detail: string; valeur?: string; photo?: string; logo?: boolean }[],
   affiches: [
     {
