@@ -1,78 +1,85 @@
 "use client";
 
-import {
-  CalendarDays,
-  Clapperboard,
-  Cookie,
-  ExternalLink,
-  Fish,
-  Gift,
-  MapPin,
-  Music,
-  Plane,
-  Shirt,
-  Sparkles,
-  Ticket,
-  Trophy,
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowDown, CalendarDays, Cookie, ExternalLink, MapPin, Ticket } from "lucide-react";
 import { tombola } from "@/content/tombola";
 import { ImageZoom } from "@/components/site/lightbox";
+import { ShuffleHero, type ShuffleTile } from "@/components/ui/shuffle-grid";
 import {
-  RetainerSolutionShowcase,
-  type ShowcaseCard,
-} from "@/components/ui/retainer-solution-showcase";
-import { cn } from "@/lib/utils";
-import CrmHero from "@/components/sections/crm-hero/App";
-import "@/components/sections/crm-hero/style.css";
+  AdmitOneTicketResponsive,
+  TICKET_LAYOUT,
+} from "@/components/ui/admit-one-ticket";
 
-const icones: Record<string, React.ElementType> = {
-  l2b: Music,
-  mhsc: Shirt,
-  mhr: Trophy,
-  cinema: Clapperboard,
-  manucure: Sparkles,
-  "planet-ocean": Fish,
-  cookiz: Cookie,
+/** Couleurs du ticket : le vert fluo et le bleu de l'affiche de la tombola. */
+const TEXTURE_TICKET = {
+  colorBack: "#b8ec4a",
+  colorFront: "#e4ffa6",
+  shape: "warp",
+  type: "random",
+  size: 0.6,
+  scale: 1,
+  rotation: 0,
+  offsetX: 0,
+  offsetY: 0,
+  speed: 0.35,
 };
+const MISE_EN_PAGE_TICKET = { ...TICKET_LAYOUT, inkColor: "#1b3cc4" };
 
-const fondsNoeuds = [
-  "bg-pole-rose",
-  "bg-pole-violet",
-  "bg-pole-orange",
-  "bg-pole-jaune",
+const CASES: ShuffleTile[] = [
+  { id: "gros-lot", label: "Gros lot : tour d’avion", src: tombola.grosLot.photo },
+  ...tombola.lots
+    .filter((l) => l.photo)
+    .map((l) => ({ id: l.id, label: l.nom, src: l.photo, contain: l.logo })),
+  {
+    id: "cookiz",
+    label: "Cookies Cookiz",
+    className: "bg-pole-jaune",
+    content: (
+      <div className="flex h-full flex-col items-center justify-center gap-1 p-2 text-center">
+        <Cookie aria-hidden className="size-8 sm:size-10" />
+        <span className="text-xs font-bold sm:text-sm">Cookies Cookiz</span>
+      </div>
+    ),
+  },
+  {
+    id: "ticket",
+    label: tombola.prixTicket,
+    className: "bg-lab-lime",
+    content: (
+      <div className="flex h-full flex-col items-center justify-center gap-1 p-2 text-center">
+        <Ticket aria-hidden className="size-8 text-lab-blue sm:size-10" />
+        <span className="text-xs font-bold text-lab-blue sm:text-sm">{tombola.prixTicket}</span>
+      </div>
+    ),
+  },
 ];
 
-function Affiche({ index, className }: { index: number; className?: string }) {
-  const a = tombola.affiches[index];
-  if (!a) return null;
-  return (
-    <ImageZoom
-      src={a.src}
-      alt={a.alt}
-      legende={a.legende}
-      width={1052}
-      height={1318}
-      sizes="120px"
-      className={cn(
-        "w-24 shrink-0 rounded-lg border-[1.5px] border-ink bg-[#fffdf7] shadow-[2px_2px_0_0_var(--ink)]",
-        className,
-      )}
-      imageClassName="h-auto w-full"
-      label="Voir"
-    />
-  );
-}
-
-function BoutonParticiper({ className }: { className?: string }) {
+/** Talon du ticket : le QR code du formulaire et le prix. */
+function TalonQr() {
   return (
     <a
       href={tombola.lienParticipation}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn("bouton bouton-noir", className)}
+      className="flex h-full w-full flex-col items-center justify-center gap-[5%] px-[12%] normal-case"
     >
-      Je participe à la tombola <ExternalLink aria-hidden className="size-4" />
-      <span className="sr-only">(formulaire, nouvel onglet)</span>
+      <span className="block w-full rounded-[8%] border-[1.5px] border-lab-blue bg-white p-[6%]">
+        <Image
+          src="/images/tombola/qr-tombola.svg"
+          alt="QR code pour participer à la tombola"
+          width={200}
+          height={200}
+          unoptimized
+          className="h-auto w-full"
+        />
+      </span>
+      <span className="text-center text-[clamp(1.1rem,5vw,2.6rem)] font-bold leading-none text-lab-blue">
+        2 €
+      </span>
+      <span className="text-center text-[clamp(0.5rem,1.6vw,0.8rem)] font-semibold uppercase tracking-wide text-ink">
+        Scanne-moi
+      </span>
+      <span className="sr-only">(ouvre le formulaire de participation dans un nouvel onglet)</span>
     </a>
   );
 }
@@ -81,161 +88,120 @@ function BoutonParticiper({ className }: { className?: string }) {
 export function EncartTombola() {
   if (!tombola.afficher) return null;
 
-  const enVedette = tombola.lots.slice(0, 4);
+  return (
+    <section
+      id="tombola"
+      aria-labelledby="titre-tombola"
+      className="relative scroll-mt-20 overflow-hidden border-y-[1.5px] border-ink bg-[#fffdf7] py-16 sm:py-20"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(rgb(37_99_235/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(37_99_235/0.08)_1px,transparent_1px)] [background-size:22px_22px]"
+      />
 
-  const cartes = (actif: string | null): ShowcaseCard[] => {
-    const lot = tombola.lots.find((l) => l.id === actif) ?? tombola.lots[0];
-    const IconeLot = icones[lot.id] ?? Gift;
-    return [
-      {
-        id: "gros-lot",
-        title: "Le gros lot",
-        description: "Le premier prix qui donne des ailes.",
-        icon: <Plane aria-hidden className="size-5 text-lab-blue" />,
-        className: "bg-lab-lime/60",
-        children: (
-          <div className="flex items-end gap-3 rounded-xl border-[1.5px] border-ink bg-[#fffdf7] p-3">
-            <div className="min-w-0 flex-1">
-              <p className="text-lg leading-tight font-bold">
-                {tombola.grosLot.nom}
+      <div className="relative">
+        <ShuffleHero
+          titleId="titre-tombola"
+          eyebrow="Nouveau pour les fêtes"
+          title={
+            <>
+              La tombola <span className="surligne">Biotrace</span> est ouverte !
+            </>
+          }
+          description={
+            <>
+              <p>
+                Pour financer ses projets, Biotrace organise une grande tombola. Gros lot :{" "}
+                <strong>un tour d’avion au départ de Cuers (Var)</strong>, et de nombreux autres
+                lots : concert de L2B, maillot du MHSC, match du MHR, cinéma, Planet Ocean…
               </p>
-              <p className="mt-1 text-sm text-ink-soft">
-                {tombola.grosLot.detail}
-              </p>
-            </div>
-            <Affiche index={2} className="rotate-[2deg]" />
-          </div>
-        ),
-      },
-      {
-        id: "lots",
-        title: "De nombreux lots",
-        description: "Choisissez un lot dans le schéma pour le découvrir.",
-        icon: <Gift aria-hidden className="size-5 text-lab-blue" />,
-        children: (
-          <div className="space-y-3">
-            <div
-              aria-live="polite"
-              className="flex items-end gap-3 rounded-xl border-[1.5px] border-ink bg-[#fffdf7] p-3"
-            >
-              <div className="min-w-0 flex-1">
-                <p className="flex items-center gap-2 font-bold">
-                  <IconeLot aria-hidden className="size-4 shrink-0" /> {lot.nom}
-                </p>
-                <p className="mt-1 text-sm text-ink-soft">{lot.detail}</p>
-                {lot.valeur && (
-                  <p className="etiquette mt-1.5 text-[0.65rem]">
-                    Valeur : {lot.valeur}
-                  </p>
-                )}
-              </div>
-              <Affiche index={1} className="rotate-[-2deg]" />
-            </div>
-            <ul className="flex flex-wrap gap-1.5 text-xs font-semibold">
-              {tombola.lots.map((l) => (
-                <li
-                  key={l.id}
-                  className={cn(
-                    "rounded-full border-[1.5px] border-ink px-2 py-0.5",
-                    l.id === lot.id ? "bg-ink text-[#f7f2e6]" : "bg-[#fffdf7]",
-                  )}
-                >
-                  {l.nom}
-                </li>
-              ))}
-              <li className="rounded-full border-[1.5px] border-dashed border-ink px-2 py-0.5">
-                + surprises
-              </li>
-            </ul>
-          </div>
-        ),
-      },
-      {
-        id: "participer",
-        title: "Comment participer",
-        description:
-          "Remplissez le formulaire en ligne ou scannez le QR code de l’affiche.",
-        icon: <Ticket aria-hidden className="size-5 text-lab-blue" />,
-        className: "bg-pole-violet",
-        children: (
-          <div className="rounded-xl border-[1.5px] border-ink bg-[#fffdf7] p-3">
-            <div className="flex items-start gap-3">
-              <ul className="min-w-0 flex-1 space-y-2 text-sm">
-                <li className="flex items-start gap-2 font-bold">
-                  <Ticket
-                    aria-hidden
-                    className="mt-0.5 size-4 shrink-0 text-lab-blue"
-                  />{" "}
-                  {tombola.prixTicket}
-                </li>
+              <ul className="mt-4 space-y-1.5 text-base">
                 <li className="flex items-start gap-2">
-                  <CalendarDays
-                    aria-hidden
-                    className="mt-0.5 size-4 shrink-0 text-lab-blue"
-                  />
+                  <Ticket aria-hidden className="mt-1 size-4 shrink-0 text-lab-blue" />
                   <span>
-                    Jusqu’au <strong>{tombola.finParticipation}</strong>, tirage
-                    le {tombola.tirage}
+                    <strong>{tombola.prixTicket}</strong>, à prendre en ligne
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <MapPin
-                    aria-hidden
-                    className="mt-0.5 size-4 shrink-0 text-lab-blue"
-                  />{" "}
-                  {tombola.lieu}
+                  <CalendarDays aria-hidden className="mt-1 size-4 shrink-0 text-lab-blue" />
+                  <span>
+                    Participation jusqu’au <strong>{tombola.finParticipation}</strong>, tirage au
+                    sort le <strong>{tombola.tirage}</strong>
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <MapPin aria-hidden className="mt-1 size-4 shrink-0 text-lab-blue" />
+                  <span>{tombola.lieu}</span>
                 </li>
               </ul>
-              <Affiche index={0} className="rotate-[2deg]" />
+            </>
+          }
+          actions={
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={tombola.lienParticipation}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bouton bouton-noir"
+              >
+                Je participe <ExternalLink aria-hidden className="size-4" />
+                <span className="sr-only">(formulaire, nouvel onglet)</span>
+              </a>
+              <a href="#affiches-tombola" className="bouton bouton-clair">
+                Voir les affiches <ArrowDown aria-hidden className="size-4" />
+              </a>
             </div>
-            <BoutonParticiper className="mt-3 w-full justify-center !min-h-10 !py-2 text-sm" />
-          </div>
-        ),
-      },
-    ];
-  };
-
-  return (
-    <div id="tombola" className="scroll-mt-20 border-y-[1.5px] border-ink">
-      <div className="crm-hero-root">
-        <CrmHero />
-      </div>
-      <div
-        id="lots-tombola"
-        className="relative scroll-mt-20 overflow-hidden border-t-[1.5px] border-ink bg-[#fffdf7] py-16 sm:py-20"
-      >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(rgb(37_99_235/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(37_99_235/0.08)_1px,transparent_1px)] [background-size:22px_22px]"
+          }
+          tiles={CASES}
         />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <RetainerSolutionShowcase
-            headingId="titre-tombola"
-            heading={
-              <>
-                Tous les <span className="surligne">lots à gagner</span>
-              </>
-            }
-            subtitle="Choisissez un lot dans le schéma pour le découvrir."
-            hubLabel="Tombola"
-            hubSublabel={`Tirage le ${tombola.tirage}`}
-            hubIcon={
-              <Ticket aria-hidden className="size-6 shrink-0 text-lab-lime" />
-            }
-            nodes={enVedette.map((l, i) => {
-              const Icone = icones[l.id] ?? Gift;
-              return {
-                id: l.id,
-                label: l.nom,
-                sublabel: l.valeur ? `Valeur : ${l.valeur}` : "À gagner",
-                icon: <Icone aria-hidden className="size-5" />,
-                className: fondsNoeuds[i],
-              };
-            })}
-            cards={cartes}
+
+        <div className="mx-auto mt-16 flex max-w-6xl flex-col items-center gap-4 px-5 text-center md:px-8">
+          <h3 className="titre-affiche text-3xl md:text-4xl">
+            Ton ticket : <span className="surligne">2 €</span>
+          </h3>
+          <p className="max-w-xl text-ink/75">
+            Scanne le QR code avec ton téléphone, ou clique dessus, pour prendre ton ticket.
+          </p>
+          <AdmitOneTicketResponsive
+            maxWidth={680}
+            className="mx-auto mt-2 drop-shadow-[4px_5px_0_var(--ink)]"
+            presenter="Biotrace présente"
+            event="La tombola des fêtes"
+            lines={["TENTE", "TA CHANCE !"]}
+            venue="Faculté des Sciences"
+            dates={`Tirage le ${tombola.tirage}`}
+            stub={<TalonQr />}
+            texture={TEXTURE_TICKET}
+            layout={MISE_EN_PAGE_TICKET}
           />
         </div>
+
+        <div id="affiches-tombola" className="mx-auto mt-16 max-w-6xl scroll-mt-24 px-5 md:px-8">
+          <h3 className="titre-affiche text-center text-3xl md:text-4xl">
+            Les <span className="surligne">3 affiches</span>
+          </h3>
+          <p className="mt-3 text-center text-ink/75">Clique sur une affiche pour l’agrandir.</p>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-3">
+            {tombola.affiches.map((a) => (
+              <li key={a.src}>
+                <ImageZoom
+                  src={a.src}
+                  alt={a.alt}
+                  legende={a.legende}
+                  width={1052}
+                  height={1318}
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  className="block w-full overflow-hidden rounded-xl border-[1.5px] border-ink bg-[#fffdf7] shadow-[4px_4px_0_0_var(--ink)]"
+                  imageClassName="h-auto w-full"
+                />
+                <p className="etiquette mt-3 text-center">
+                  {a.legende.replace("Tombola Biotrace — ", "")}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

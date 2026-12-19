@@ -14,17 +14,18 @@ export const tombola = {
   grosLot: {
     nom: "Un tour d’avion pour une personne",
     detail: "Au départ de Cuers, dans le Var — valeur : environ 200 €",
+    photo: "/images/tombola/lots/avion.jpg",
   },
-  /** Les 4 premiers lots apparaissent dans le schéma de l'accueil, les suivants dans la liste. */
+  /** `photo` : image affichée dans la grille de l'accueil (`logo` : à afficher en entier, sur fond blanc). */
   lots: [
-    { id: "l2b", nom: "Concert de L2B", detail: "2 places à l’Accor Arena Montpellier", valeur: "140 €" },
-    { id: "mhsc", nom: "Maillot du MHSC", detail: "Maillot du Montpellier Hérault Sport Club", valeur: "90 €" },
-    { id: "mhr", nom: "Match du MHR", detail: "2 places pour un match de rugby du MHR à domicile" },
-    { id: "cinema", nom: "Place de cinéma", detail: "Pathé Gaumont Odysseum", valeur: "36 €" },
-    { id: "manucure", nom: "Pose de manucure", detail: "Une pose de manucure au choix", valeur: "45 à 70 €" },
-    { id: "planet-ocean", nom: "Planet Ocean", detail: "Planet Ocean Montpellier : 1 place achetée = 1 place offerte" },
+    { id: "l2b", nom: "Concert de L2B", detail: "2 places à l’Accor Arena Montpellier", valeur: "140 €", photo: "/images/tombola/lots/l2b.jpg" },
+    { id: "mhsc", nom: "Maillot du MHSC", detail: "Maillot du Montpellier Hérault Sport Club", valeur: "90 €", photo: "/images/tombola/lots/maillot-mhsc.jpg" },
+    { id: "mhr", nom: "Match du MHR", detail: "2 places pour un match de rugby du MHR à domicile", photo: "/images/tombola/lots/mhr.png", logo: true },
+    { id: "cinema", nom: "Place de cinéma", detail: "Pathé Gaumont Odysseum", valeur: "36 €", photo: "/images/tombola/lots/cinema.jpg" },
+    { id: "manucure", nom: "Pose de manucure", detail: "Une pose de manucure au choix", valeur: "45 à 70 €", photo: "/images/tombola/lots/manucure.jpg" },
+    { id: "planet-ocean", nom: "Planet Ocean", detail: "Planet Ocean Montpellier : 1 place achetée = 1 place offerte", photo: "/images/tombola/lots/planet-ocean.jpg" },
     { id: "cookiz", nom: "Cookies Cookiz", detail: "Un lot de cookies Cookiz" },
-  ] as { id: string; nom: string; detail: string; valeur?: string }[],
+  ] as { id: string; nom: string; detail: string; valeur?: string; photo?: string; logo?: boolean }[],
   affiches: [
     {
       src: "/images/tombola/tombola-infos.jpg",
