@@ -1,0 +1,44 @@
+/**
+ * Tombola de fin d'année, mise en avant sur la page d'accueil.
+ * Après le tirage, passer `afficher` à false pour retirer l'encart.
+ */
+export const tombola = {
+  afficher: true as boolean,
+  titre: "Tombola Biotrace",
+  objectif: "Financer les projets de Biotrace",
+  lienParticipation: "https://forms.gle/5Uwm6mza7eX56F4f7",
+  prixTicket: "1 ticket = 2 €",
+  finParticipation: "20 janvier 2027",
+  tirage: "22 janvier 2027",
+  lieu: "Faculté des Sciences — Campus Triolet",
+  grosLot: {
+    nom: "Un tour d’avion pour une personne",
+    detail: "Au départ de Cuers, dans le Var — valeur : environ 200 €",
+  },
+  lots: [
+    "2 places pour le concert de L2B à l’Accor Arena Montpellier",
+    "Un maillot du Montpellier Hérault Sport Club",
+    "2 places pour un match du MHR (rugby) à domicile",
+    "Une pose de manucure au choix",
+    "Une place de cinéma au Pathé Gaumont Odysseum",
+    "Planet Ocean Montpellier : 1 place achetée = 1 place offerte",
+    "Un lot de cookies Cookiz",
+  ],
+  affiches: [
+    {
+      src: "/images/tombola/tombola-infos.jpg",
+      alt: "Affiche de la tombola Biotrace : objectif financer les projets Biotrace, 1 ticket = 2 euros, participation jusqu’au 20 janvier 2027, tirage au sort le 22 janvier 2027, Faculté des Sciences, campus Triolet, avec un QR code pour participer.",
+      legende: "Tombola Biotrace — infos pratiques",
+    },
+    {
+      src: "/images/tombola/tombola-lots.jpg",
+      alt: "Affiche des lots de la tombola : maillot du Montpellier Hérault Sport Club, place de cinéma Pathé Gaumont Odysseum, pose de manucure, lot de cookies Cookiz, 2 places pour un match du MHR, Planet Ocean Montpellier, 2 places pour le concert de L2B à l’Accor Arena.",
+      legende: "Tombola Biotrace — les lots",
+    },
+    {
+      src: "/images/tombola/tombola-gros-lot.jpg",
+      alt: "Affiche du gros lot de la tombola : un tour d’avion pour une personne au départ de Cuers, dans le Var, d’une valeur d’environ 200 euros.",
+      legende: "Tombola Biotrace — le gros lot",
+    },
+  ],
+}

@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowDown, ArrowRight, Gift } from "lucide-react"
+import { tombola } from "@/content/tombola"
 import InkHero from "@/components/ui/ink-hero"
 import { Reveal } from "@/components/site/motion-provider"
 import { Entoure } from "@/components/site/doodles"
@@ -50,11 +51,21 @@ function TitreBiotrace() {
       />
 
       <div className="relative mx-auto w-full max-w-[1680px] px-5 pt-24 pb-8 sm:px-8 lg:px-12 lg:pb-12 xl:px-16">
-        <Reveal>
+        <Reveal className="flex flex-wrap items-center gap-2">
           <p className="etiquette inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-[#fffdf7]/90 px-3 py-1.5 backdrop-blur-sm">
             <span className="size-2 animate-pulse rounded-full bg-lab-green" aria-hidden />
             Association étudiante
           </p>
+          {tombola.afficher && (
+            <a
+              href="#tombola"
+              className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink bg-lab-lime px-3 py-1.5 text-sm font-bold shadow-[2px_2px_0_0_var(--ink)] transition-transform hover:-translate-y-0.5"
+            >
+              <Gift aria-hidden className="size-4" />
+              Nouveau : la tombola de Noël
+              <ArrowDown aria-hidden className="size-4" />
+            </a>
+          )}
         </Reveal>
 
         <Reveal delay={0.08}>

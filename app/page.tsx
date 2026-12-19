@@ -2,6 +2,7 @@ import { Accueil } from "@/components/sections/accueil"
 import { OuvertureEncre } from "@/components/sections/ouverture-encre"
 import { CarrouselEquipe } from "@/components/sections/carrousel-equipe"
 import { EncartCongres } from "@/components/sections/encart-congres"
+import { EncartTombola } from "@/components/sections/encart-tombola"
 import { site } from "@/content/site"
 
 export default function Home() {
@@ -28,6 +29,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <OuvertureEncre />
+      <EncartTombola />
       <Accueil />
       <CarrouselEquipe />
       <EncartCongres />
