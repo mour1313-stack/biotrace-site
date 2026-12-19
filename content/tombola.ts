@@ -20,7 +20,7 @@ export const tombola = {
   surprise: { nom: "Grotte de Trabuc", photo: "/images/tombola/lots/grotte.jpg" },
   /** `photo` : image affichée dans la grille de l'accueil (`logo` : à afficher en entier, sur fond blanc). */
   lots: [
-    { id: "l2b", nom: "2 places Concert L2B — Sud de France Arena", detail: "2 places pour le concert de L2B à la Sud de France Arena", valeur: "140 €", photo: "/images/tombola/lots/l2b.jpg" },
+    { id: "l2b", nom: "2 places pour le concert L2B", detail: "2 places pour le concert de L2B à la Sud de France Arena", valeur: "140 €", photo: "/images/tombola/lots/l2b.jpg" },
     { id: "mhsc", nom: "Maillot Montpellier Hérault Sport Club", detail: "Maillot du Montpellier Hérault Sport Club", valeur: "90 €", photo: "/images/tombola/lots/maillot-mhsc.jpg" },
     { id: "mhr", nom: "2 places pour un match de rugby du MHR", detail: "2 places pour un match de rugby du MHR à domicile", photo: "/images/tombola/lots/mhr.png", logo: true },
     { id: "cinema", nom: "Place de cinéma Pathé Gaumont Odysseum", detail: "Pathé Gaumont Odysseum", valeur: "36 €", photo: "/images/tombola/lots/cinema.jpg" },
