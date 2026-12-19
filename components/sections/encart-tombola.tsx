@@ -26,7 +26,7 @@ const TEXTURE_TICKET = {
 const MISE_EN_PAGE_TICKET = { ...TICKET_LAYOUT, inkColor: "#1b3cc4" };
 
 const CASES: ShuffleTile[] = [
-  { id: "gros-lot", label: "Gros lot : un tour d’avion pour une personne", src: tombola.grosLot.photo },
+  { id: "gros-lot", label: "Un tour d’avion pour une personne", src: tombola.grosLot.photo },
   ...tombola.lots
     .filter((l) => l.photo)
     .map((l) => ({ id: l.id, label: l.nom, src: l.photo, contain: l.logo })),
