@@ -20,13 +20,13 @@ export const tombola = {
   surprise: { nom: "Lot surprise", photo: "/images/tombola/lots/grotte.jpg" },
   /** `photo` : image affichée dans la grille de l'accueil (`logo` : à afficher en entier, sur fond blanc). */
   lots: [
-    { id: "l2b", nom: "Concert de L2B", detail: "2 places à l’Accor Arena Montpellier", valeur: "140 €", photo: "/images/tombola/lots/l2b.jpg" },
-    { id: "mhsc", nom: "Maillot du MHSC", detail: "Maillot du Montpellier Hérault Sport Club", valeur: "90 €", photo: "/images/tombola/lots/maillot-mhsc.jpg" },
-    { id: "mhr", nom: "Match du MHR", detail: "2 places pour un match de rugby du MHR à domicile", photo: "/images/tombola/lots/mhr.png", logo: true },
-    { id: "cinema", nom: "Place de cinéma", detail: "Pathé Gaumont Odysseum", valeur: "36 €", photo: "/images/tombola/lots/cinema.jpg" },
-    { id: "manucure", nom: "Pose de manucure", detail: "Une pose de manucure au choix", valeur: "45 à 70 €", photo: "/images/tombola/lots/manucure.jpg" },
-    { id: "planet-ocean", nom: "Planet Ocean", detail: "Planet Ocean Montpellier : 1 place achetée = 1 place offerte", photo: "/images/tombola/lots/planet-ocean.jpg" },
-    { id: "cookiz", nom: "Cookies Cookiz", detail: "Un lot de cookies Cookiz", photo: "/images/tombola/lots/cookiz.jpg" },
+    { id: "l2b", nom: "2 places Concert L2B — Sud de France Arena", detail: "2 places pour le concert de L2B à la Sud de France Arena", valeur: "140 €", photo: "/images/tombola/lots/l2b.jpg" },
+    { id: "mhsc", nom: "Maillot Montpellier Hérault Sport Club", detail: "Maillot du Montpellier Hérault Sport Club", valeur: "90 €", photo: "/images/tombola/lots/maillot-mhsc.jpg" },
+    { id: "mhr", nom: "2 places pour un match de rugby du MHR", detail: "2 places pour un match de rugby du MHR à domicile", photo: "/images/tombola/lots/mhr.png", logo: true },
+    { id: "cinema", nom: "Place de cinéma Pathé Gaumont Odysseum", detail: "Pathé Gaumont Odysseum", valeur: "36 €", photo: "/images/tombola/lots/cinema.jpg" },
+    { id: "manucure", nom: "Une pose de manucure au choix", detail: "Une pose de manucure au choix", valeur: "45 à 70 €", photo: "/images/tombola/lots/manucure.jpg" },
+    { id: "planet-ocean", nom: "Planet Ocean Montpellier : 1 place achetée = 1 place offerte", detail: "Planet Ocean Montpellier : 1 place achetée = 1 place offerte", photo: "/images/tombola/lots/planet-ocean.jpg" },
+    { id: "cookiz", nom: "Un lot de cookies Cookiz", detail: "Un lot de cookies Cookiz", photo: "/images/tombola/lots/cookiz.jpg" },
   ] as { id: string; nom: string; detail: string; valeur?: string; photo?: string; logo?: boolean }[],
   affiches: [
     {
@@ -36,7 +36,7 @@ export const tombola = {
     },
     {
       src: "/images/tombola/tombola-lots.jpg",
-      alt: "Affiche des lots de la tombola : maillot du Montpellier Hérault Sport Club, place de cinéma Pathé Gaumont Odysseum, pose de manucure, lot de cookies Cookiz, 2 places pour un match du MHR, Planet Ocean Montpellier, 2 places pour le concert de L2B à l’Accor Arena.",
+      alt: "Affiche des lots de la tombola : maillot du Montpellier Hérault Sport Club, place de cinéma Pathé Gaumont Odysseum, pose de manucure, lot de cookies Cookiz, 2 places pour un match du MHR, Planet Ocean Montpellier, 2 places pour le concert de L2B à la Sud de France Arena.",
       legende: "Tombola Biotrace — les lots",
     },
     {

@@ -76,7 +76,7 @@ export function ShuffleGrid({
                 sizes="(min-width: 768px) 170px, 30vw"
                 className={t.contain ? "object-contain p-3" : "object-cover"}
               />
-              <span className="absolute inset-x-1 bottom-1 truncate rounded-sm bg-ink/80 px-1.5 py-0.5 text-[0.65rem] font-semibold text-[#f7f2e6] sm:text-xs">
+              <span className="absolute inset-x-1 bottom-1 line-clamp-3 rounded-sm bg-ink/80 px-1.5 py-0.5 text-[0.6rem] leading-tight font-semibold text-[#f7f2e6] sm:text-xs">
                 {t.label}
               </span>
             </>
