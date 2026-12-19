@@ -66,6 +66,11 @@
     .description li{height:auto;min-height:33px}
     .buttons{flex-wrap:wrap}
     .actions{margin-top:40px}
+    .art-report{width:30%;padding:8px 10px 10px}
+    .art-big{font-size:17px;line-height:21px}
+    .art-bars{height:40px}
+    .art-note{width:40%;padding:8px 10px 10px}
+    .art-label{font-size:10px}
   }
 }
 @media(max-width:712px){
