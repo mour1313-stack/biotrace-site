@@ -1,0 +1,86 @@
+/* Section « CRM hero » (21st.dev) : styles d'origine, limités au conteneur .crm-hero-root
+   pour ne pas déborder sur le reste du site. Les règles de la fenêtre d'inscription
+   (retirée) ne sont pas reprises ; l'illustration des lots est ajoutée à la fin. */
+
+@font-face{font-family:Inter;src:url('https://assets.21st.dev/42nd/studio/54f89bd348ae22fad27ad5bff6c1c61fd0beab0ef838f31f20474d4f54bd3357/assets/regular.woff2')}
+@font-face{font-family:Inter;src:url('https://assets.21st.dev/42nd/studio/54f89bd348ae22fad27ad5bff6c1c61fd0beab0ef838f31f20474d4f54bd3357/assets/bold.woff2');font-weight:700}
+@font-face{font-family:Haffer;src:url('https://assets.21st.dev/42nd/studio/54f89bd348ae22fad27ad5bff6c1c61fd0beab0ef838f31f20474d4f54bd3357/assets/haffer.woff2');font-weight:700}
+
+.crm-hero-root{isolation:isolate}
+
+@scope (.crm-hero-root) {
+  :scope,:scope *{box-sizing:border-box}
+  :scope{margin:0;font-family:Inter,sans-serif;color:#192435;-webkit-font-smoothing:antialiased}
+  #crm-hero{background:#d7f9d3;padding:80px 48px}
+  .hero-grid{max-width:1440px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+  h2{font-family:Haffer,sans-serif;font-size:52px;line-height:62px;font-weight:700;color:#017737;margin:0 0 20px}
+  .description p{font-size:18px;line-height:30px;margin:0}
+  .description ul{margin:18px 0 18px 20px;padding:0 0 0 20px;font-size:18px;line-height:30px;list-style:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%2308a742' style='padding-top:4px' viewBox='0 0 24 24'%3E%3Cpath d='M19.257 4.326a1.715 1.715 0 0 1 2.424.426 1.803 1.803 0 0 1-.416 2.478c-3.436 2.482-7.258 6.508-11.436 12.074a1.714 1.714 0 0 1-2.558.226l-4.71-4.43a1.806 1.806 0 0 1-.102-2.512 1.713 1.713 0 0 1 2.458-.104l3.322 3.125c3.93-5.05 7.595-8.81 11.018-11.283'/%3E%3C/svg%3E")}
+  .description li{position:relative;min-height:33px;margin-bottom:20px;padding-top:0}
+  .description li:last-child{margin-bottom:0}
+  .description li svg{display:none}
+  .actions{margin-top:60px}
+  .buttons{display:flex;gap:20px;padding-bottom:10px}
+  .button{border:0;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font:700 22px/32px Inter,sans-serif;padding:12px 20px;text-decoration:none;cursor:pointer;transition:background-color .18s ease-in-out}
+  .primary{background:#6861f2;color:white}
+  .primary:hover{background:#413d99}
+  .secondary{background:#e1e1ff;color:#413d99}
+  .secondary:hover{background:#c4c2ff}
+  .button:focus-visible,a:focus-visible{outline:2px solid #192435;outline-offset:3px}
+  .fine-print{font-size:12px;line-height:22px;margin:20px 0 0}
+  .hero-art{display:block;width:100%;aspect-ratio:1.2}
+
+  /* Illustration des lots (à la place de l'ordinateur et du téléphone) */
+  .hero-art{position:relative}
+  .art-img{object-fit:cover}
+  .art-img-top{object-position:top}
+  .art-card{position:absolute;z-index:3;background:white;border-radius:6px;box-shadow:0 6px 24px -6px rgba(25,36,53,.28)}
+  .art-card p{margin:0}
+  .art-report{left:7%;top:8%;width:24%;padding:10px 12px 12px}
+  .art-label{display:flex;align-items:center;gap:6px;font-size:11px;line-height:14px;font-weight:700}
+  .art-dot{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid #192435;font-size:9px}
+  .art-big{font:700 22px/26px Haffer,Inter,sans-serif;color:#017737;margin-top:6px!important}
+  .art-bars{display:flex;align-items:flex-end;gap:8%;height:58px;margin-top:8px}
+  .art-bars span{flex:1;border-radius:2px 2px 0 0;background:linear-gradient(#a99ff8 0 18%,#64d08a 18% 60%,#2f6b4a 60%)}
+  .art-screen{position:absolute;z-index:1;left:22%;top:22%;width:72%;padding:3.2% 3.2% 2.6%;background:#1b1b1f;border-radius:14px;box-shadow:0 18px 40px -16px rgba(25,36,53,.55)}
+  .art-screen-bar{padding-left:22%!important;display:flex;align-items:center;justify-content:space-between;background:white;border-radius:6px 6px 0 0;padding:6px 10px}
+  .art-screen-title{font-size:11px;font-weight:700}
+  .art-screen-pill{font-size:10px;font-weight:700;color:#017737;background:#e8fbe5;border-radius:30px;padding:1px 8px}
+  .art-photo{position:relative;aspect-ratio:2.15;overflow:hidden;background:#dbe7f3}
+  .art-screen-caption{margin:0;padding-left:22%!important;background:white;border-radius:0 0 6px 6px;padding:7px 10px;font-size:12px;line-height:16px;font-weight:700;color:#017737}
+  .art-phone{position:absolute;z-index:2;left:13%;bottom:9%;width:21%;aspect-ratio:.56;padding:2.2%;background:#1b1b1f;border-radius:18px;box-shadow:0 16px 34px -12px rgba(25,36,53,.6)}
+  .art-phone-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:12px;background:white}
+  .art-note{right:3%;bottom:7%;width:33%;padding:10px 12px 14px}
+  .art-spark{color:#f5c518;font-size:14px}
+  .art-small{font-size:10px;line-height:14px;margin-top:6px!important;color:#4f46e5;font-weight:700}
+  .art-line{display:block;height:7px;border-radius:9px;margin-top:8px;background:linear-gradient(90deg,#a7b7f7,#c9c4fb)}
+  .art-line-short{width:62%}
+}
+
+@media(max-width:1103px){
+  @scope (.crm-hero-root) {
+    #crm-hero{padding:60px 32px}
+    h2{font-size:40px;line-height:48px}
+    .hero-grid{gap:32px}
+    .description p,.description ul{font-size:16px;line-height:26px}
+    .description li{height:auto;min-height:33px}
+    .buttons{flex-wrap:wrap}
+    .actions{margin-top:40px}
+  }
+}
+@media(max-width:712px){
+  @scope (.crm-hero-root) {
+    #crm-hero{padding:40px 24px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    h2{font-size:36px;line-height:43px}
+    .hero-art{max-width:652px;margin:auto}
+    .buttons{flex-direction:column}
+    .buttons>*{width:100%}
+    .art-label{font-size:9px}
+    .art-big{font-size:16px;line-height:20px}
+    .art-bars{height:34px}
+    .art-note{display:none}
+    .art-report{width:28%;padding:8px}
+    .art-screen-caption{font-size:10px}
+  }
+}
